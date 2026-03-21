@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Phone Swapping – Chronicle's Phone Dodowa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<a class="whatsapp-float" href="https://wa.me/233594598584" target="_blank">
+  <svg viewBox="0 0 32 32" fill="white" width="28" height="28"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.469-2.001A15.938 15.938 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm7.274 19.427c-.398-.199-2.352-1.16-2.717-1.292-.364-.133-.629-.199-.894.199-.265.398-1.028 1.292-1.26 1.558-.232.265-.464.298-.862.1-.398-.199-1.681-.619-3.203-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.232-.398-.025-.613.174-.811.179-.178.398-.464.597-.696.199-.232.265-.398.398-.663.133-.265.066-.497-.033-.696-.1-.199-.894-2.155-1.225-2.95-.322-.775-.649-.67-.894-.682-.232-.012-.497-.015-.762-.015s-.696.1-.894.398c-.199.299-.763.896-.763 2.184s.781 2.533.89 2.708c.108.175 1.54 2.351 3.731 3.297.522.225.929.36 1.247.461.524.167.999.143 1.375.087.419-.063 1.292-.528 1.474-1.038.182-.51.182-.947.127-1.038-.055-.091-.199-.144-.398-.243z"/></svg>
+</a>
+<nav id="navbar">
+  <a class="logo" href="index.html">Chronicle's<span> Phone</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#gallery">Gallery</a></li>
+    <li><a href="index.html#testimonials">Reviews</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="dark-toggle" id="darkToggle">🌙</button>
+    <button class="nav-cta" onclick="document.getElementById('bookNow').scrollIntoView({behavior:'smooth'})">Book Now</button>
+    <button class="hamburger" id="hamburger">☰</button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="index.html" class="mob-link">Home</a>
+  <a href="index.html#services" class="mob-link">Services</a>
+  <a href="index.html#contact" class="mob-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<div class="svc-page-hero">
+  <div class="svc-page-hero-img"><img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=900&q=80" alt="Phone Swapping" loading="lazy"/></div>
+  <div class="svc-page-hero-overlay"></div>
+  <div class="svc-page-nav">
+    <a href="javascript:history.back()" class="back-btn">← Back</a>
+    <a href="index.html" class="home-btn">🏠 Home</a>
+  </div>
+  <div class="svc-page-content reveal">
+    <div class="svc-page-tag">🔄 Chronicle's Phone · Dodowa</div>
+    <h1 class="svc-page-title">PHONE<br><span>SWAPPING</span></h1>
+    <p class="svc-page-desc">Ready to upgrade? Bring your current phone to Chronicle's in Dodowa and swap it for a newer model. We give fair valuations, have a great selection of phones, and make the whole process fast and transparent. No hidden charges.</p>
+    <div class="svc-page-price">Great Deals · Same-day service available</div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="#bookNow" class="btn-primary">Book This Repair →</a>
+      <a href="https://wa.me/233594598584?text=Hi! I need Phone Swapping" target="_blank" class="btn-wa">
+        <svg viewBox="0 0 32 32" fill="white" width="16" height="16"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.469-2.001A15.938 15.938 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm7.274 19.427c-.398-.199-2.352-1.16-2.717-1.292-.364-.133-.629-.199-.894.199-.265.398-1.028 1.292-1.26 1.558-.232.265-.464.298-.862.1-.398-.199-1.681-.619-3.203-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.232-.398-.025-.613.174-.811.179-.178.398-.464.597-.696.199-.232.265-.398.398-.663.133-.265.066-.497-.033-.696-.1-.199-.894-2.155-1.225-2.95-.322-.775-.649-.67-.894-.682-.232-.012-.497-.015-.762-.015s-.696.1-.894.398c-.199.299-.763.896-.763 2.184s.781 2.533.89 2.708c.108.175 1.54 2.351 3.731 3.297.522.225.929.36 1.247.461.524.167.999.143 1.375.087.419-.063 1.292-.528 1.474-1.038.182-.51.182-.947.127-1.038-.055-.091-.199-.144-.398-.243z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY SECTION -->
+<div class="svc-section alt">
+  <div class="section-label">// Phone Swapping Gallery</div>
+  <h2 class="section-title reveal">Phone Swapping <span class="accent">Photos</span></h2>
+  <div class="svc-image-gallery">
+    
+    <div class="svc-gal-img">
+      <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=400&q=80" alt="Wide phone selection" loading="lazy"/>
+      <div class="svc-gal-overlay"><span>Wide phone selection</span></div>
+    </div>
+    <div class="svc-gal-img">
+      <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80" alt="Fair phone valuation" loading="lazy"/>
+      <div class="svc-gal-overlay"><span>Fair phone valuation</span></div>
+    </div>
+    <div class="svc-gal-img">
+      <img src="https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=400&q=80" alt="Easy upgrade process" loading="lazy"/>
+      <div class="svc-gal-overlay"><span>Easy upgrade process</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAILS SECTION -->
+<div class="svc-section">
+  <div class="svc-grid-2">
+    <div class="reveal">
+      <div class="section-label">// How It Works</div>
+      <h2 class="section-title" style="font-size:2.5rem">Our <span class="accent">Process</span></h2>
+      <ul class="step-list">
+        
+        <li>
+          <div class="sli-num">01</div>
+          <div class="sli-text"><strong>Bring your phone</strong><span>Bring your current phone to our Dodowa shop for a free valuation</span></div>
+        </li>
+        <li>
+          <div class="sli-num">02</div>
+          <div class="sli-text"><strong>Fair assessment</strong><span>We evaluate condition, age, specs, and current market value honestly</span></div>
+        </li>
+        <li>
+          <div class="sli-num">03</div>
+          <div class="sli-text"><strong>Choose your upgrade</strong><span>Browse our selection of iPhones, Samsung, Tecno, and more</span></div>
+        </li>
+        <li>
+          <div class="sli-num">04</div>
+          <div class="sli-text"><strong>Data transfer</strong><span>We transfer all your contacts, photos, and apps to your new phone</span></div>
+        </li>
+        <li>
+          <div class="sli-num">05</div>
+          <div class="sli-text"><strong>Walk out upgraded</strong><span>Complete the swap and walk out with your new device!</span></div>
+        </li>
+      </ul>
+      <div class="ftags"><span class="ftag">iPhone upgrade swaps</span> <span class="ftag">Samsung to Samsung</span> <span class="ftag">Android to iPhone</span> <span class="ftag">Feature phone to smartphone</span> <span class="ftag">Any brand accepted</span> <span class="ftag">Top-up options available</span></div>
+    </div>
+    <div class="reveal">
+      <div class="section-label">// Pricing</div>
+      <div class="pricing-box">
+        <h4>Phone Swapping Pricing</h4>
+        <div class="price-row"><span>Phone valuation</span><span>GH₵ 0 (Free)</span></div><div class="price-row"><span>Data transfer service</span><span>GH₵ 20</span></div><div class="price-row"><span>Budget smartphones</span><span>From GH₵ 500</span></div><div class="price-row"><span>Mid-range phones</span><span>From GH₵ 1,200</span></div><div class="price-row"><span>Premium phones</span><span>From GH₵ 3,000</span></div>
+      </div>
+      <div style="margin-top:1.5rem;background:rgba(255,77,28,.08);border:1px solid rgba(255,77,28,.2);padding:1.2rem">
+        <div style="font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:2px;color:var(--accent);margin-bottom:.5rem">🛡 WARRANTY</div>
+        <p style="color:var(--muted);font-size:.88rem;line-height:1.6">All our phone swapping services come with a <strong style="color:var(--text)">90-day warranty</strong>. If anything goes wrong within 90 days of the repair, we fix it at no extra cost.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOK NOW -->
+<div class="svc-section alt" id="bookNow">
+  <div class="section-header reveal">
+    <div><div class="section-label">// Book This Service</div><h2 class="section-title">Book <span class="accent">Phone Swapping</span></h2></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem">
+    <div class="reveal">
+      <p style="color:var(--muted);line-height:1.75;margin-bottom:1.5rem">Fill in the form and we'll confirm your booking within 15 minutes. Walk-ins also welcome at our Dodowa workshop.</p>
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;margin-bottom:.4rem;color:var(--text)">📍 Location</h3>
+      <p style="color:var(--muted);margin-bottom:.8rem">Dodowa, Greater Accra Region, Ghana</p>
+      <a class="location-btn" href="https://www.google.com/maps/search/Dodowa+Ghana" target="_blank">📍 Open in Google Maps</a>
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;margin-top:1.5rem;margin-bottom:.4rem;color:var(--text)">📞 WhatsApp</h3>
+      <a href="https://wa.me/233594598584" style="color:var(--muted);text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">0594598584</a>
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;margin-top:1.5rem;margin-bottom:.4rem;color:var(--text)">✉️ Email</h3>
+      <a href="mailto:chronicledaniel10@gmail.com" style="color:var(--muted);text-decoration:none;transition:color .2s;word-break:break-all" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">chronicledaniel10@gmail.com</a>
+    </div>
+    <form class="contact-form reveal" id="bookingForm" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" name="first_name" placeholder="John" required/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" name="last_name" placeholder="Doe" required/></div>
+      </div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" name="phone" placeholder="e.g. 0594598584" required/></div>
+      <div class="form-group"><label>Device Model</label><input type="text" name="device" placeholder="e.g. iPhone 15, Samsung S24..." required/></div>
+      <input type="hidden" name="service" value="Phone Swapping"/>
+      <div class="form-group"><label>Additional Details</label><textarea name="message" placeholder="Describe your issue..."></textarea></div>
+      <button type="submit" class="form-submit" id="submitBtn">Book Phone Swapping →</button>
+      <p style="font-size:.72rem;color:var(--muted);margin-top:.4rem;font-family:'Space Mono',monospace">📧 Details sent to our email · Response within 15 mins</p>
+    </form>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="svc-cta-section">
+  <h2>Ready to fix your phone?</h2>
+  <p>Visit us in Dodowa today. Free diagnosis. No fix = No charge.</p>
+  <a href="https://wa.me/233594598584?text=Hi! I need Phone Swapping" target="_blank" class="btn-white" style="margin-right:.5rem">WhatsApp Now</a>
+  <a href="index.html#services" class="btn-white" style="background:transparent;border:2px solid #fff;color:#fff">All Services</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <a class="footer-logo" href="index.html">Chronicle's<span> Phone</span></a>
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="index.html#services">Services</a>
+      <a href="index.html#gallery">Gallery</a><a href="index.html#contact">Contact</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://wa.me/233594598584" target="_blank" class="sicon">💬</a>
+      <a href="mailto:chronicledaniel10@gmail.com" class="sicon">✉️</a>
+      <a href="https://www.google.com/maps/search/Dodowa+Ghana" target="_blank" class="sicon">📍</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 Chronicle's Phone, Dodowa · All rights reserved.</div>
+</footer>
+<div class="bottom-marquee">
+  <div class="bmarquee-inner">
+    <span>HI GUYS, THIS IS DANIEL ALSO CALLED CHRONICLE OR MOZILLA &nbsp;🔧&nbsp; PROFESSIONAL PHONE SWAPPING SERVICE IN DODOWA &nbsp;📱&nbsp; FAST · RELIABLE · GUARANTEED &nbsp;🚀&nbsp; CALL 0594598584 &nbsp;❤️&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    <span>HI GUYS, THIS IS DANIEL ALSO CALLED CHRONICLE OR MOZILLA &nbsp;🔧&nbsp; PROFESSIONAL PHONE SWAPPING SERVICE IN DODOWA &nbsp;📱&nbsp; FAST · RELIABLE · GUARANTEED &nbsp;🚀&nbsp; CALL 0594598584 &nbsp;❤️&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

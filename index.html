@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chronicle's Phone DEMO– Dodowa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WhatsApp Float -->
+<a class="whatsapp-float" href="https://wa.me/233594598584" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="white" width="28" height="28"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.469-2.001A15.938 15.938 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm7.274 19.427c-.398-.199-2.352-1.16-2.717-1.292-.364-.133-.629-.199-.894.199-.265.398-1.028 1.292-1.26 1.558-.232.265-.464.298-.862.1-.398-.199-1.681-.619-3.203-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.232-.398-.025-.613.174-.811.179-.178.398-.464.597-.696.199-.232.265-.398.398-.663.133-.265.066-.497-.033-.696-.1-.199-.894-2.155-1.225-2.95-.322-.775-.649-.67-.894-.682-.232-.012-.497-.015-.762-.015s-.696.1-.894.398c-.199.299-.763.896-.763 2.184s.781 2.533.89 2.708c.108.175 1.54 2.351 3.731 3.297.522.225.929.36 1.247.461.524.167.999.143 1.375.087.419-.063 1.292-.528 1.474-1.038.182-.51.182-.947.127-1.038-.055-.091-.199-.144-.398-.243z"/></svg>
+</a>
+
+<!-- QUIZ POPUP (shows once) -->
+<div class="quiz-overlay" id="quizOverlay">
+  <div class="quiz-box">
+    <button class="quiz-close" onclick="closeQuiz()">✕</button>
+    <div class="quiz-label">// Quick Quiz</div>
+    <div class="quiz-title">What's wrong<br>with your phone?</div>
+    <div class="quiz-sub">Answer 3 quick questions and we'll tell you exactly what repair you need!</div>
+    <div class="quiz-progress"><div class="quiz-progress-bar" id="quizBar" style="width:33%"></div></div>
+    <div id="quizContent"></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="logo" href="index.html">Chronicle's<span> Phone</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="dark-toggle" id="darkToggle" title="Toggle dark/light mode">🌙</button>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Repair</button>
+    <button class="hamburger" id="hamburger">☰</button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" class="mob-link">About</a>
+  <a href="#services" class="mob-link">Services</a>
+  <a href="#gallery" class="mob-link">Gallery</a>
+  <a href="#testimonials" class="mob-link">Reviews</a>
+  <a href="#contact" class="mob-link">Contact</a>
+</div>
+
+<!-- VIDEO BANNER -->
+<div class="video-banner">
+  <!-- Looping phone repair video from Pexels (free, no auth needed) -->
+  <video autoplay muted loop playsinline>
+    <source src="https://www.pexels.com/video/5528986/download/?fps=25&h=426&w=240" type="video/mp4"/>
+    <!-- Fallback gradient if video doesn't load -->
+  </video>
+  <div class="video-banner-overlay">
+    <div class="vb-title">Chronicle's <span>Phone</span></div>
+    <div class="vb-sub">📍 Dodowa, Greater Accra · Est. 2021</div>
+    <div class="vb-actions">
+      <a href="#services" class="btn-primary">Our Services</a>
+      <a href="https://wa.me/233594598584" target="_blank" class="btn-secondary">WhatsApp Now</a>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="ticker-inner">
+      SCREEN REPAIR <span class="ts">✦</span> BATTERY REPLACEMENT <span class="ts">✦</span> WATER DAMAGE <span class="ts">✦</span> PHONE SWAPPING <span class="ts">✦</span> CAMERA REPAIR <span class="ts">✦</span> SAME-DAY SERVICE · DODOWA <span class="ts">✦</span>
+      SCREEN REPAIR <span class="ts">✦</span> BATTERY REPLACEMENT <span class="ts">✦</span> WATER DAMAGE <span class="ts">✦</span> PHONE SWAPPING <span class="ts">✦</span> CAMERA REPAIR <span class="ts">✦</span> SAME-DAY SERVICE · DODOWA <span class="ts">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <canvas id="particleCanvas"></canvas>
+  <div class="hero-left">
+    <div class="hero-tag"><span class="pulse-dot"></span> Same-Day Repair · Dodowa, Ghana</div>
+    <h1>WE FIX<span class="line2"> YOUR PHONE.</span><span class="line3">FAST. RELIABLE. GUARANTEED.</span></h1>
+    <p class="hero-desc">Cracked screen? Dead battery? Water damage? Chronicle's certified technicians in Dodowa get you back online — usually within the hour.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a Repair</a>
+      <a href="#services" class="btn-secondary">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">10K<span>+</span></div><div class="stat-label">Phones Fixed</div></div>
+      <div><div class="stat-num">4.9<span>★</span></div><div class="stat-label">Avg Rating</div></div>
+      <div><div class="stat-num">1<span>hr</span></div><div class="stat-label">Avg Repair Time</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="phone-wrapper">
+      <div class="phone-glow"></div>
+      <svg class="phone-svg" viewBox="0 0 200 380" fill="none">
+        <rect x="20" y="10" width="160" height="360" rx="22" fill="#1a1a1a" stroke="#333" stroke-width="2"/>
+        <rect x="28" y="30" width="144" height="280" rx="8" fill="#0d0d0d"/>
+        <line x1="60" y1="50" x2="110" y2="130" stroke="#ff4d1c" stroke-width="1.5" opacity="0.7"/>
+        <line x1="110" y1="130" x2="80" y2="200" stroke="#ff4d1c" stroke-width="1" opacity="0.5"/>
+        <line x1="110" y1="130" x2="150" y2="170" stroke="#ff4d1c" stroke-width="1" opacity="0.4"/>
+        <rect x="28" y="30" width="144" height="280" rx="8" fill="url(#sg)" opacity="0.5"/>
+        <circle cx="100" cy="22" r="4" fill="#333"/>
+        <rect x="75" y="345" width="50" height="4" rx="2" fill="#333"/>
+        <circle cx="100" cy="170" r="30" stroke="#ff4d1c" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.6"/>
+        <text x="85" y="178" fill="#ff4d1c" font-size="20">🔧</text>
+        <defs><linearGradient id="sg" x1="28" y1="30" x2="172" y2="310" gradientUnits="userSpaceOnUse"><stop stop-color="#ff4d1c" stop-opacity="0.3"/><stop offset="1" stop-color="#ffb800" stop-opacity="0.05"/></linearGradient></defs>
+      </svg>
+      <div class="tool-badges left"><div class="badge">✓ Screen Replaced</div><div class="badge">✓ Battery: 100%</div></div>
+      <div class="tool-badges right"><div class="badge">⚡ 45 min</div><div class="badge">🛡 90-Day Warranty</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-left reveal">
+      <div class="section-label">// Who We Are</div>
+      <h2 class="section-title">About <span class="accent">Chronicle's</span><br>Phone</h2>
+      <div class="typing-wrap"><span id="typingText" class="typing-text"></span><span class="tcursor">|</span></div>
+      <p class="about-desc">Based in the heart of <strong>Dodowa</strong>, Chronicle's Phone was born out of a passion for technology and a desire to give everyone access to fast, affordable phone repair.</p>
+      <p class="about-desc">From cracked screens to complex board-level repairs, our team brings skill, honesty, and care to every job. We're not just fixers — we're your tech partners in Dodowa.</p>
+      <div class="about-badges">
+        <div class="abadge">🔧 Certified Technicians</div>
+        <div class="abadge">📍 Based in Dodowa</div>
+        <div class="abadge">🛡 90-Day Warranty</div>
+        <div class="abadge">💬 WhatsApp Support</div>
+      </div>
+    </div>
+    <div class="about-right reveal">
+      <div class="about-card-grid">
+        <div class="asc-card"><div class="asc-num">10K+</div><div class="asc-lbl">Devices Repaired</div></div>
+        <div class="asc-card accent-c"><div class="asc-num">5★</div><div class="asc-lbl">Customer Rating</div></div>
+        <div class="asc-card"><div class="asc-num">3+</div><div class="asc-lbl">Years Experience</div></div>
+        <div class="asc-card accent-c"><div class="asc-num">∞</div><div class="asc-lbl">Dedication</div></div>
+      </div>
+      <div class="mission-box">
+        <div class="mission-lbl">OUR MISSION</div>
+        <p>"To make quality phone repair accessible, fast, and transparent for everyone in Dodowa and beyond."</p>
+        <div class="mission-sig">— Daniel (Chronicle / Mozilla)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">// What We Fix</div>
+      <h2 class="section-title">Our <span class="accent">Services</span></h2>
+    </div>
+    <p class="section-sub">Click any card to open the full service page</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal" onclick="location.href='screen-repair.html'">
+      <span class="svc-num">01</span><span class="svc-icon">📱</span>
+      <div class="svc-name">Screen Repair</div>
+      <p class="svc-desc">Cracked, shattered, or unresponsive display? We replace it with premium OEM-grade glass.</p>
+      <div class="svc-price">From GH₵ 80</div>
+      <a href="screen-repair.html" class="svc-btn">View Details →</a>
+    </div>
+    <div class="service-card reveal" onclick="location.href='battery.html'">
+      <span class="svc-num">02</span><span class="svc-icon">🔋</span>
+      <div class="svc-name">Battery Replacement</div>
+      <p class="svc-desc">Battery draining too fast? A new battery brings your phone back to full power instantly.</p>
+      <div class="svc-price">From GH₵ 50</div>
+      <a href="battery.html" class="svc-btn">View Details →</a>
+    </div>
+    <div class="service-card reveal" onclick="location.href='water-damage.html'">
+      <span class="svc-num">03</span><span class="svc-icon">💧</span>
+      <div class="svc-name">Water Damage</div>
+      <p class="svc-desc">Dropped in water? Our board-level repair process recovers most water-damaged devices.</p>
+      <div class="svc-price">From GH₵ 120</div>
+      <a href="water-damage.html" class="svc-btn">View Details →</a>
+    </div>
+    <div class="service-card reveal" onclick="location.href='charging-port.html'">
+      <span class="svc-num">04</span><span class="svc-icon">🔌</span>
+      <div class="svc-name">Charging Port Fix</div>
+      <p class="svc-desc">Loose connection or won't charge? We clean, repair or replace your charging port.</p>
+      <div class="svc-price">From GH₵ 60</div>
+      <a href="charging-port.html" class="svc-btn">View Details →</a>
+    </div>
+    <div class="service-card reveal" onclick="location.href='camera-repair.html'">
+      <span class="svc-num">05</span><span class="svc-icon">📷</span>
+      <div class="svc-name">Camera Repair</div>
+      <p class="svc-desc">Blurry photos or broken lens? We restore your cameras to crystal-clear condition.</p>
+      <div class="svc-price">From GH₵ 90</div>
+      <a href="camera-repair.html" class="svc-btn">View Details →</a>
+    </div>
+    <div class="service-card reveal" onclick="location.href='swapping.html'">
+      <span class="svc-num">06</span><span class="svc-icon">🔄</span>
+      <div class="svc-name">Phone Swapping</div>
+      <p class="svc-desc">Want to upgrade? Swap your old phone for a newer model at great value in Dodowa.</p>
+      <div class="svc-price">Great Deals Available</div>
+      <a href="swapping.html" class="svc-btn">View Details →</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <div><div class="section-label">// Our Work</div><h2 class="section-title">Photo <span class="accent">Gallery</span></h2></div>
+  </div>
+  <div class="gallery-filters reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="repaired">Repaired</button>
+    <button class="filter-btn" data-filter="swapping">Swapping</button>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gitem reveal" data-cat="repaired">
+      <div class="gimg"><img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=400&q=80" alt="Phone screen repair" loading="lazy"/><div class="gimg-overlay"><span>Screen Fixed ✓</span></div></div>
+      <div class="gcap"><span class="gtag rtag">Repaired</span>iPhone 14 – Screen Replacement</div>
+    </div>
+    <div class="gitem reveal" data-cat="repaired">
+      <div class="gimg"><img src="https://images.unsplash.com/photo-1610945264803-c22b62831e8a?w=400&q=80" alt="Samsung battery repair" loading="lazy"/><div class="gimg-overlay"><span>Battery Replaced ✓</span></div></div>
+      <div class="gcap"><span class="gtag rtag">Repaired</span>Samsung S22 – Battery Replaced</div>
+    </div>
+    <div class="gitem reveal" data-cat="repaired">
+      <div class="gimg"><img src="https://images.unsplash.com/photo-1585399000684-d2f72660f092?w=400&q=80" alt="Water damage repair" loading="lazy"/><div class="gimg-overlay"><span>Water Damage Saved ✓</span></div></div>
+      <div class="gcap"><span class="gtag rtag">Repaired</span>Tecno – Water Damage Recovery</div>
+    </div>
+    <div class="gitem reveal" data-cat="repaired">
+      <div class="gimg"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&q=80" alt="Charging port repair" loading="lazy"/><div class="gimg-overlay"><span>Port Fixed ✓</span></div></div>
+      <div class="gcap"><span class="gtag rtag">Repaired</span>Infinix – Charging Port Repair</div>
+    </div>
+    <div class="gitem reveal" data-cat="repaired">
+      <div class="gimg"><img src="https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&q=80" alt="Camera repair" loading="lazy"/><div class="gimg-overlay"><span>Camera Fixed ✓</span></div></div>
+      <div class="gcap"><span class="gtag rtag">Repaired</span>iPhone 13 – Camera Replaced</div>
+    </div>
+    <div class="gitem reveal" data-cat="swapping">
+      <div class="gimg"><img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=400&q=80" alt="Phone swapping" loading="lazy"/><div class="gimg-overlay"><span>iPhone 12 → 14 ✓</span></div></div>
+      <div class="gcap"><span class="gtag stag">Swapping</span>iPhone 12 swapped for iPhone 14</div>
+    </div>
+    <div class="gitem reveal" data-cat="swapping">
+      <div class="gimg"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80" alt="Samsung swap" loading="lazy"/><div class="gimg-overlay"><span>Samsung A32 → S21 ✓</span></div></div>
+      <div class="gcap"><span class="gtag stag">Swapping</span>Samsung A32 swapped for S21</div>
+    </div>
+    <div class="gitem reveal" data-cat="swapping">
+      <div class="gimg"><img src="https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=400&q=80" alt="Phone upgrade" loading="lazy"/><div class="gimg-overlay"><span>Tecno → Infinix ✓</span></div></div>
+      <div class="gcap"><span class="gtag stag">Swapping</span>Tecno Pop swapped for Infinix Hot</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header reveal">
+    <div><div class="section-label">// What People Say</div><h2 class="section-title">Customer <span class="accent">Reviews</span></h2></div>
+  </div>
+  <div class="tslider-wrap">
+    <button class="tslider-btn prev" id="tPrev">‹</button>
+    <div class="tslider" id="tSlider">
+      <div class="tcard"><div class="tcard-top"><div class="tava">D</div><div><div class="tname">Daniel</div><div class="trole">iPhone 14 – Screen Repair</div></div><div class="tstars">★★★★★</div></div><p class="ttext">"Chronicle fixed my shattered iPhone screen in less than an hour. Looks brand new and the price was very fair. I will always come back here in Dodowa!"</p></div>
+      <div class="tcard featured-t"><div class="tcard-top"><div class="tava">C</div><div><div class="tname">Chronicle</div><div class="trole">Samsung S23 – Water Damage</div></div><div class="tstars">★★★★★</div></div><p class="ttext">"He fixed my Samsung that was soaking wet — I thought it was gone forever. Absolute miracle worker in Dodowa! Best phone repairer I've ever met."</p></div>
+      <div class="tcard"><div class="tcard-top"><div class="tava">Cl</div><div><div class="tname">Clementina</div><div class="trole">Phone Swapping</div></div><div class="tstars">★★★★★</div></div><p class="ttext">"I swapped my old Tecno for a nice Infinix and got a great deal. The process was smooth and transparent. Highly recommend for phone swapping in Dodowa!"</p></div>
+      <div class="tcard"><div class="tcard-top"><div class="tava">M</div><div><div class="tname">Mozidan</div><div class="trole">Charging Port Repair</div></div><div class="tstars">★★★★★</div></div><p class="ttext">"My charging port was completely dead and Chronicle fixed it in 30 minutes! Very professional. He even cleaned the phone for free. 5 stars without thinking!"</p></div>
+      <div class="tcard"><div class="tcard-top"><div class="tava">G</div><div><div class="tname">Gen</div><div class="trole">Camera Repair</div></div><div class="tstars">★★★★★</div></div><p class="ttext">"The camera on my phone was blurry and Chronicle replaced it perfectly. Now my photos are crystal clear. This shop in Dodowa is the real deal!"</p></div>
+    </div>
+    <button class="tslider-btn next" id="tNext">›</button>
+  </div>
+  <div class="tdots" id="tDots"></div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label reveal">// How It Works</div>
+  <h2 class="section-title reveal">Repair in <span class="accent">4 Simple Steps</span></h2>
+  <div class="process-steps">
+    <div class="step reveal"><div class="step-num">01</div><div class="step-title">Book Online</div><p class="step-desc">Fill out our quick form or WhatsApp us. Tell us your device and issue — takes 60 seconds.</p></div>
+    <div class="step reveal"><div class="step-num">02</div><div class="step-title">Free Diagnosis</div><p class="step-desc">Drop off in Dodowa. Full inspection and exact quote — no surprise fees, ever.</p></div>
+    <div class="step reveal"><div class="step-num">03</div><div class="step-title">Fast Repair</div><p class="step-desc">Most repairs done in under 2 hours while you wait or run errands nearby.</p></div>
+    <div class="step reveal"><div class="step-num">04</div><div class="step-title">Pick Up & Go</div><p class="step-desc">Collect your device with a warranty certificate. Pay only when you're 100% happy.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div id="cta" class="reveal">
+  <div class="cta-bg-text">FIX</div>
+  <div><h2 class="cta-title">Got a broken phone?<br>Let's fix it today.</h2><p class="cta-sub">Walk-ins welcome · Free diagnosis · No fix = No charge</p></div>
+  <button class="btn-white" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Your Repair →</button>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info reveal">
+    <div class="section-label">// Get In Touch</div>
+    <h2 class="section-title">Book a <span class="accent">Repair</span></h2>
+    <p class="contact-intro">Fill in the form and we'll confirm within 15 minutes. Same-day slots available in Dodowa.</p>
+    <h3>📍 Location</h3>
+    <p>Dodowa, Greater Accra Region, Ghana</p>
+    <a class="location-btn" href="https://www.google.com/maps/search/Dodowa+Ghana" target="_blank">📍 Open in Google Maps</a>
+    <h3>📞 Phone / WhatsApp</h3>
+    <a href="https://wa.me/233594598584" target="_blank">0594598584</a>
+    <h3>✉️ Email</h3>
+    <a href="mailto:chronicledaniel10@gmail.com">chronicledaniel10@gmail.com</a>
+    <h3>⏰ Hours</h3>
+    <p>Mon–Sat: 8am – 8pm &nbsp;|&nbsp; Sun: 10am – 5pm</p>
+    <div class="contact-buttons">
+      <a href="https://wa.me/233594598584" class="btn-wa" target="_blank">
+        <svg viewBox="0 0 32 32" fill="white" width="16" height="16"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.469-2.001A15.938 15.938 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm7.274 19.427c-.398-.199-2.352-1.16-2.717-1.292-.364-.133-.629-.199-.894.199-.265.398-1.028 1.292-1.26 1.558-.232.265-.464.298-.862.1-.398-.199-1.681-.619-3.203-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.232-.398-.025-.613.174-.811.179-.178.398-.464.597-.696.199-.232.265-.398.398-.663.133-.265.066-.497-.033-.696-.1-.199-.894-2.155-1.225-2.95-.322-.775-.649-.67-.894-.682-.232-.012-.497-.015-.762-.015s-.696.1-.894.398c-.199.299-.763.896-.763 2.184s.781 2.533.89 2.708c.108.175 1.54 2.351 3.731 3.297.522.225.929.36 1.247.461.524.167.999.143 1.375.087.419-.063 1.292-.528 1.474-1.038.182-.51.182-.947.127-1.038-.055-.091-.199-.144-.398-.243z"/></svg>
+        WhatsApp Us
+      </a>
+      <a href="mailto:chronicledaniel10@gmail.com" class="btn-email">✉️ Send Email</a>
+    </div>
+  </div>
+  <form class="contact-form reveal" id="bookingForm" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <div class="form-group"><label>First Name</label><input type="text" name="first_name" placeholder="John" required/></div>
+      <div class="form-group"><label>Last Name</label><input type="text" name="last_name" placeholder="Doe" required/></div>
+    </div>
+    <div class="form-group"><label>Phone Number</label><input type="tel" name="phone" placeholder="e.g. 0594598584" required/></div>
+    <div class="form-group"><label>Device Model</label><input type="text" name="device" placeholder="e.g. iPhone 15, Samsung S24..." required/></div>
+    <div class="form-group">
+      <label>Repair Needed</label>
+      <select name="service" required>
+        <option value="" disabled selected>Select a service...</option>
+        <option>Screen Repair</option><option>Battery Replacement</option>
+        <option>Water Damage</option><option>Charging Port</option>
+        <option>Camera Repair</option><option>Phone Swapping</option><option>Other</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Additional Details</label><textarea name="message" placeholder="Describe the issue..."></textarea></div>
+    <button type="submit" class="form-submit" id="submitBtn">Submit Booking Request →</button>
+    <p style="font-size:.75rem;color:var(--muted);margin-top:.5rem;font-family:'Space Mono',monospace;">📧 Your booking details will be sent directly to our email.</p>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <a class="footer-logo" href="index.html">Chronicle's<span> Phone</span></a>
+    <div class="footer-links">
+      <a href="#about">About</a><a href="#services">Services</a>
+      <a href="#gallery">Gallery</a><a href="#testimonials">Reviews</a><a href="#contact">Contact</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://wa.me/233594598584" target="_blank" class="sicon">💬</a>
+      <a href="mailto:chronicledaniel10@gmail.com" class="sicon">✉️</a>
+      <a href="https://www.google.com/maps/search/Dodowa+Ghana" target="_blank" class="sicon">📍</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 Chronicle's Phone, Dodowa · All rights reserved.</div>
+</footer>
+
+<!-- BOTTOM MARQUEE -->
+<div class="bottom-marquee">
+  <div class="bmarquee-inner">
+    <span>🔥🔥HI GUYS, THIS IS DANIEL ALSO CALLED CHRONICLE OR MOZILLA &nbsp;🔧&nbsp; I'M TRYING TO CREATE THIS WEBSITE TO HELP PHONE REPAIRERS TO SERVICE ONLINE TO GET MORE CUSTOMERS &nbsp;📱&nbsp; THERE IS MORE TO COME!!! &nbsp;🚀&nbsp; THANK YOU FOR YOUR INTERACTION WITH THE WEBSITE &nbsp;❤️&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    <span>🔥🔥HI GUYS, THIS IS DANIEL ALSO CALLED CHRONICLE OR MOZILLA &nbsp;🔧&nbsp; I'M TRYING TO CREATE THIS WEBSITE TO HELP PHONE REPAIRERS TO SERVICE ONLINE TO GET MORE CUSTOMERS &nbsp;📱&nbsp; THERE IS MORE TO COME!!! &nbsp;🚀&nbsp; THANK YOU FOR YOUR INTERACTION WITH THE WEBSITE &nbsp;❤️&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
